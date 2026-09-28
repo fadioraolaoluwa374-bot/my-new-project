@@ -1,122 +1,419 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>omo</title>
+    <title>Travel Agency</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f3;
+            color: #222;
+        }
+
+        
+        header {
+            height: 65px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 45px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .menu {
+            font-size: 25px;
+            color: #e85b5b;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-size: 13px;
+        }
+
+        nav a:first-child {
+            color: #e85b5b;
+        }
+
+        .book-btn {
+            background: #ed6262;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+        }
+
+        
+        .hero {
+            height: 550px;
+            background-image:
+                linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+                url("./ocean.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            color: white;
+
+            border-radius: 0 0 50% 50% / 0 0 10% 10%;
+        }
+
+        .hero-content {
+            margin-top: -30px;
+        }
+
+        .small-text {
+            font-size: 10px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.15;
+            font-weight: bold;
+        }
+
+        .hero-btn {
+            margin-top: 30px;
+            padding: 14px 28px;
+            border: none;
+            background: #ed6262;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .dots {
+            margin-top: 75px;
+        }
+
+        .dots span {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: #ed6262;
+            border-radius: 50%;
+            margin: 4px;
+        }
+
+        .dots span:first-child {
+            background: white;
+        }
+
+        
+        .content {
+            width: 88%;
+            max-width: 1100px;
+            margin: 60px auto;
+        }
+
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 15px;
+        }
+
+        .image-card {
+            height: 215px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .text-card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .text-card p {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .buttons button {
+            padding: 12px 18px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .buttons button:last-child {
+            background: #222;
+            color: white;
+        }
+
+        /* SECOND ROW */
+        .gallery {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .gallery-card {
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .bottom-grid {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .bottom-card {
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bottom-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bottom-text {
+            background: white;
+            padding: 30px;
+        }
+
+        .bottom-text h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .bottom-text p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #777;
+        }
+
+        
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                height: 500px;
+                border-radius: 0 0 50% 50% / 0 0 5% 5%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .top-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery,
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                width: 90%;
+            }
+
+            .text-card {
+                min-height: 230px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <header class="absolute top-0 left-0 w-full z-50">
-    <div class="container mx-auto px-6 py-6 flex items-center justify-between">
 
-        
-        <a href="#" class="text-white text-3xl font-bold italic">
-            Feane
-        </a>
+    
+    <header>
 
-        
-        <nav class="hidden md:flex items-center space-x-8">
-            <a href="#" class="text-orange-500 uppercase text-sm">Home</a>
-            <a href="#" class="text-white uppercase text-sm hover:text-orange-500">Menu</a>
-            <a href="#" class="text-white uppercase text-sm hover:text-orange-500">About</a>
-            <a href="#" class="text-white uppercase text-sm hover:text-orange-500">Book Table</a>
+        <div class="logo">
+            <span class="menu">☰</span>
+            <span>ToileVogy</span>
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Booking</a>
+            <a href="#">More ▾</a>
+            <a href="#">For Agents</a>
         </nav>
 
-        
-        <div class="flex items-center gap-5 text-white">
-            <a href="#" class="hover:text-orange-500">👤</a>
-            <a href="#" class="hover:text-orange-500">🛒</a>
-            <a href="#" class="hover:text-orange-500">🔍</a>
+        <button class="book-btn">Book Now</button>
 
-            <a href="#"
-               class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full">
-                Order Online
-            </a>
+    </header>
+
+
+    
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="small-text">
+                YOUR JOURNEY STARTS HERE
+            </p>
+
+            <h1>
+                TRAVEL AGENCY<br>
+                CUSTOM BOOKING
+            </h1>
+
+            <button class="hero-btn">
+                ✕ &nbsp; START BOOKING
+            </button>
+
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
         </div>
 
-    </div>
-</header>
-   <footer class="bg-gray-900 text-white py-16">
-    <div class="container mx-auto px-6">
+    </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
 
-            
-            <div>
-                <h3 class="text-2xl font-bold mb-6">Contact Us</h3>
+    
+    <main class="content">
 
-                <p class="mb-3">
-                    📍 Location
-                </p>
+        
+        <section class="top-grid">
 
-                <p class="mb-3">
-                    📞 Call +815-714-4585
-                </p>
+            <div class="image-card">
+                <img src="./pic2.jpg">
+            </div>
+
+            <div class="text-card">
+
+                <h2>
+                    Travel Agent Website
+                    With Booking Design
+                </h2>
 
                 <p>
-                    ✉️ ola@gmail.com
-                </p>
-            </div>
-
-            
-            <div>
-                <h3 class="text-3xl font-bold italic mb-6">
-                    Feane
-                </h3>
-
-                <p class="text-gray-400 leading-7">
-                    Necessary, making this the first true generator
-                    on the Internet. It uses a dictionary of over
-                    200 Latin words, combined with.
+                    Plan your next adventure with ease.
+                    Explore beautiful destinations, book
+                    hotels and create unforgettable trips
+                    with our travel services.
                 </p>
 
-                <div class="flex justify-center gap-4 mt-6">
-                    <a href="#" class="bg-white text-gray-900 w-10 h-10 rounded-full flex items-center justify-center">
-                        f
-                    </a>
-                    <a href="#" class="bg-white text-gray-900 w-10 h-10 rounded-full flex items-center justify-center">
-                        X
-                    </a>
-                    <a href="#" class="bg-white text-gray-900 w-10 h-10 rounded-full flex items-center justify-center">
-                        in
-                    </a>
-                    <a href="#" class="bg-white text-gray-900 w-10 h-10 rounded-full flex items-center justify-center">
-                        📷
-                    </a>
+                <div class="buttons">
+                    <button>⌕ View Site Demo</button>
+                    <button>▢ Read More</button>
                 </div>
+
             </div>
 
-            
-            <div>
-                <h3 class="text-2xl font-bold mb-6">
-                    Opening Hours
-                </h3>
-
-                <p class="mb-3">Everyday</p>
-                <p>10.00 Am - 10.00 Pm</p>
+            <div class="image-card">
+                <img src="./pic3.jpg">
             </div>
 
-        </div>
+        </section>
+
 
         
-        <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
-            <p>
-                © All Rights Reserved By Feane
-            </p>
+        <section class="gallery">
 
-            <p class="mt-2">
-                © Distributed By ThemeWagon
-            </p>
-        </div>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80">
+            </div>
 
-    </div>
-</footer>
+            <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1000&q=80">
+            </div>
+
+        </section>
+
+
+        
+        <section class="bottom-grid">
+
+            <div class="bottom-card">
+                <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80">
+            </div>
+
+            <div class="bottom-card bottom-text">
+
+                <h2>
+                    Discover Beautiful
+                    Destinations
+                </h2>
+
+                <p>
+                    Make your travel experience simple
+                    and memorable. Find amazing places,
+                    comfortable hotels and reliable
+                    transportation for your next journey.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
 </body>
 </html>
-
-
-
-
-
-
-
-va
